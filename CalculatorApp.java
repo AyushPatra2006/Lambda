@@ -3,7 +3,12 @@ import java.util.ArrayList;
 interface MathOperation {
     public double compute(double a, double b);
 }
-
+class AdditionOperation implements MathOperation {
+    @Override
+    public double compute(double a, double b) {
+        return a + b;
+    }
+}
 public class CalculatorApp {
 
     public static MathOperation add() {
@@ -15,14 +20,19 @@ public class CalculatorApp {
     // should be defined to return the sum (first adds second)
     // of it's operands.  On the line below, return an instance of this
     // class from this method (instead of returning null).
-	    return null;
+	    return new AdditionOperation();
     }
 
     public static MathOperation mult() {
     // TODO:  Return a new instance (instead of the null below) of an
     // anonymous class that implements MathOperation and defines its
     // compute method to return the product of its operands. 
-	    return null;
+	    return new MathOperation() {
+            @Override
+            public double compute(double a, double b) {
+                return a * b;
+            }
+        };
     }
 
     public static MathOperation compare() {
@@ -30,7 +40,7 @@ public class CalculatorApp {
     // return (instead of the null below) an object with a compute method
     // that returns 1 if the first operand is greater than or equals to the
     // second operand plus two and returns 0 otherwise.
-	    return null;
+	    return (a, b) -> (a >= b + 2) ? 1 : 0;
     }
 
     /**
